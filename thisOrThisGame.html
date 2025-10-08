@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cap Knockout Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 900px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+    }
+
+    .options img {
+      width: 350px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 3px solid transparent;
+    }
+
+    .options img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      border-color: #4cafef;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #result {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #333;
+    }
+
+    #finalImage {
+      margin-top: 15px;
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>This or That?</h2>
+    <h1 id="capTitle">Cap 1 vs Cap 2</h1>
+    <div class="options">
+      <img id="imgA" src="" onclick="choose('A')">
+      <img id="imgB" src="" onclick="choose('B')">
+    </div>
+    <p id="result" class="hidden"></p>
+    <img id="finalImage" src="">
+  </div>
+
+  <script>
+    const caps = [
+      "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/025998/08/fnd/IND/fmt/png/Cat-Baseball-Cap",
+      "https://www.urbanmonkey.com/cdn/shop/files/goofy-24bck211-owh-536538.jpg?v=1740828155",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/5d293263-7a7b-4248-a8fd-b1693d4c4c68/U+NK+CLUB+CAP+U+CB+SM+SWSH+L.png",
+      "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/026126/02/fnd/IND/fmt/png/No.1-Logo-Printed-Youth-Baseball-Cap",
+      "https://www.urbanmonkey.com/cdn/shop/files/wave-mtv-x-urban-monkey-24bckmtv7pk-829594.jpg?v=1737062094",
+      "https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/5c04e7ee055e465dbec9ae770021c1e9_9366/TREFOIL_BASEBALL_CAP_Pink_HL9329_01_standard.jpg",
+      "https://www.urbanmonkey.com/cdn/shop/files/super-suede-008-umbc003ps-rs-132539.jpg?v=1737061970",
+      "https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/24f7b109d6104604a9dc64f3e29e70e1_9366/Cap_Kids_Pink_JD1331_01_00_standard.jpg",
+      "https://www.urbanmonkey.com/cdn/shop/files/mtv-x-um-playlist-um23bc-mtv3-299334.jpg?v=1734935457",
+      "https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/a1ac6d71c3b54abfbfc304d7bfb2b4ca_9366/Daily_cap_Pink_KB9698_04_standard.jpg",
+      "https://www.urbanmonkey.com/cdn/shop/products/J4A0104-9955.jpg?v=1581079459"
+    ];
+
+    let currentIndex = 2; 
+    let currentWinner = null;
+
+    function initGame() {
+      document.getElementById("capTitle").innerText = "Cap 1 vs Cap 2";
+      document.getElementById("imgA").src = caps[0];
+      document.getElementById("imgB").src = caps[1];
+    }
+
+    function choose(option) {
+      currentWinner = option === 'A' ? document.getElementById("imgA").src : document.getElementById("imgB").src;
+
+      if (currentIndex < caps.length) {
+        document.getElementById("capTitle").innerText = "Winner vs Cap " + (currentIndex + 1);
+        document.getElementById("imgA").src = currentWinner;
+        document.getElementById("imgB").src = caps[currentIndex];
+        currentIndex++;
+      } else {
+        document.querySelector(".options").classList.add("hidden");
+        document.getElementById("result").innerText = "Final Winner!";
+        document.getElementById("result").classList.remove("hidden");
+        document.getElementById("finalImage").src = currentWinner;
+        document.getElementById("finalImage").style.display = "block";
+      }
+    }
+
+    initGame();
+  </script>
+
+</body>
+</html>
